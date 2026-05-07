@@ -6,6 +6,7 @@ import { getCurrentHolidays } from "../controllers/holidays/holidayController";
 import { ValentineHtml } from "../controllers/holidays/valentine";
 import { getCurrentUser } from "../lib/store";
 import { GitHubLinkHtml } from "./GitHubLink";
+import { LineChartRacePluginHtml } from "./LineChartRacePlugin";
 import { LoadingBarHtml } from "./LoadingBar";
 
 export const BaseHtml = async ({ children }: PropsWithChildren) => {
@@ -35,6 +36,7 @@ export const BaseHtml = async ({ children }: PropsWithChildren) => {
           <script src="https://unpkg.com/hyperscript.org@0.9.11"></script>
           <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
           <script src="/static/board.js" defer></script>
+          <LineChartRacePluginHtml />
           <link href="/static/styles.css" rel="stylesheet" />
           <link rel="icon" type="image/x-icon" href="/static/favicon.ico" />
           <link rel="preconnect" href="https://fonts.googleapis.com" />

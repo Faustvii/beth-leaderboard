@@ -16,12 +16,7 @@ import { measure, notEmpty } from "../lib";
 import { skibidiInBetweenText } from "../lib/addMatchSummary.tsx";
 import { getDatePartFromDate } from "../lib/dateUtils";
 import MatchStatistics from "../lib/matchStatistics";
-import {
-  getRatingSystem,
-  type Match,
-  type Rating,
-  type RatingSystem,
-} from "../lib/ratings/rating";
+import { getRatingSystem, type Match } from "../lib/ratings/rating";
 import { sideLabel } from "../lib/seats";
 import { getCurrentUser } from "../lib/store.ts";
 
@@ -29,21 +24,18 @@ export const stats = new Elysia({
   prefix: "/stats",
 })
   .use(ctx)
-  .get("/", async ({ html, headers, season, ratingSystem }) => {
-    return html(() => statsPage(headers, season, ratingSystem));
+  .get("/", async ({ html, headers, season }) => {
+    return html(() => statsPage(headers, season));
   });
 
 async function statsPage(
   headers: Record<string, string | null>,
   season: Season,
-  ratingSystem: RatingSystem<Rating>,
 ) {
-  return (
-    <LayoutHtml headers={headers}>{page(season, ratingSystem)}</LayoutHtml>
-  );
+  return <LayoutHtml headers={headers}>{page(season)}</LayoutHtml>;
 }
 
-async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
+async function page(season: Season) {
   const user = getCurrentUser();
   const { elaspedTimeMs, result: matches } = await measure(async () => {
     return await getMatches(season, !!user);

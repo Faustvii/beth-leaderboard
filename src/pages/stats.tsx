@@ -83,7 +83,7 @@ async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
   //   gameResults.totalGames > 0
   //     ? ((n / gameResults.totalGames) * 100).toFixed(2)
   //     : "0.00";
-  // console.log("metrics took ", performance.now() - now + "ms  to run");
+  console.log("metrics took ", performance.now() - now + "ms  to run");
   const gameResults = MatchStatistics.winsByResult(matches);
   const seatStats = MatchStatistics.winsBySeat(matches);
 
@@ -187,7 +187,6 @@ async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
                   >
                     Reset
                   </button>
-
                 </div>
                 <div class="h-96 w-full">
                   <Chart

@@ -43,10 +43,7 @@ async function statsPage(
   );
 }
 
-async function page(
-  season: Season,
-  ratingSystem: RatingSystem<Rating>,
-) {
+async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
   const user = getCurrentUser();
   const { elaspedTimeMs, result: matches } = await measure(async () => {
     return await getMatches(season, !!user);
@@ -78,16 +75,17 @@ async function page(
     true,
   );
 
+  // const gameResults = MatchStatistics.winsByResult(matches);
+  // const decisiveMatches = matches.filter((m) => m.result !== "Draw");
+  // const bigWins = decisiveMatches.filter((m) => m.scoreDiff >= 50).length;
+  // const smallWins = decisiveMatches.length - bigWins;
+  // const winTypePct = (n: number) =>
+  //   gameResults.totalGames > 0
+  //     ? ((n / gameResults.totalGames) * 100).toFixed(2)
+  //     : "0.00";
+  // console.log("metrics took ", performance.now() - now + "ms  to run");
   const gameResults = MatchStatistics.winsByResult(matches);
   const seatStats = MatchStatistics.winsBySeat(matches);
-  const decisiveMatches = matches.filter((m) => m.result !== "Draw");
-  const bigWins = decisiveMatches.filter((m) => m.scoreDiff >= 50).length;
-  const smallWins = decisiveMatches.length - bigWins;
-  const winTypePct = (n: number) =>
-    gameResults.totalGames > 0
-      ? ((n / gameResults.totalGames) * 100).toFixed(2)
-      : "0.00";
-  console.log("metrics took ", performance.now() - now + "ms  to run");
 
   const lineChartRaceTopN = 10;
   const lineChartRace = MatchStatistics.getLineChartRace(
@@ -224,13 +222,17 @@ async function page(
         <StatsCardHtml title="Types of wins">
           <>
             <div class="flex flex-col items-center justify-center gap-1">
-              <span class="text-5xl">{bigWins}</span>
-              <span class="text-md">{winTypePct(bigWins)}%</span>
+              <span class="text-5xl">{gameResults.bigWins.wins}</span>
+              <span class="text-md">
+                {gameResults.bigWins.procentage.toFixed(2)}%
+              </span>
               <span class="text-xl">Wins farmed</span>
             </div>
             <div class="flex flex-col items-center justify-center gap-1">
-              <span class="text-5xl">{smallWins}</span>
-              <span class="text-md">{winTypePct(smallWins)}%</span>
+              <span class="text-5xl">{gameResults.smallWins.wins}</span>
+              <span class="text-md">
+                {gameResults.smallWins.procentage.toFixed(2)}%
+              </span>
               <span class="text-xl">Close games</span>
             </div>
             <div class="flex h-full flex-col items-center justify-center gap-1">

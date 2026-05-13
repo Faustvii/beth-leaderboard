@@ -87,7 +87,7 @@ async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
   const gameResults = MatchStatistics.winsByResult(matches);
   const seatStats = MatchStatistics.winsBySeat(matches);
 
-  const lineChartRaceTopN = 10;
+  const lineChartRaceTopN = 100;
   const lineChartRace = MatchStatistics.getLineChartRace(
     matches,
     ratingSystem,

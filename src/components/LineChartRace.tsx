@@ -379,7 +379,7 @@ if (typeof Chart !== "undefined") {
       ctx.lineTo(cursorX, area.bottom);
       ctx.stroke();
 
-      const lineHeight = 14; // px — vertical padding between labels
+      const lineHeight = 16; // px — vertical padding between labels
       interface Label {
         text: string;
         color: string;
@@ -392,7 +392,7 @@ if (typeof Chart !== "undefined") {
         const y = findCurrentY(ds.data, cursorVal);
         if (y === null) return;
         labels.push({
-          text: " " + (ds.label ?? ""),
+          text: (ds.label ?? ""),
           color: ds.borderColor ?? "#fff",
           y: chart.scales.y.getPixelForValue(y),
         });
@@ -419,12 +419,33 @@ if (typeof Chart !== "undefined") {
         }
       }
 
-      ctx.font = "11px 'Roboto Mono', monospace";
+      const textFont = "11px 'Roboto Mono', monospace";
+      const medalEmojiFont =
+        "14px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
-      for (const l of labels) {
+      for (let i = 0; i < labels.length; i++) {
+        const l = labels[i];
+        const rank = i + 1;
         ctx.fillStyle = l.color;
-        ctx.fillText(l.text, cursorX, l.y);
+        let prefixWidth: number;
+
+        if (rank <= 3) {
+          const medal =
+            rank === 1 ? "\u{1F947}" : rank === 2 ? "\u{1F948}" : "\u{1F949}";
+          ctx.font = medalEmojiFont;
+          const prefix = " " + medal;
+          ctx.fillText(prefix, cursorX, l.y);
+          prefixWidth = ctx.measureText(prefix).width;
+        } else {
+          ctx.font = textFont;
+          const prefix = " " + rank + ".";
+          ctx.fillText(prefix, cursorX, l.y);
+          prefixWidth = ctx.measureText(prefix).width;
+        }
+
+        ctx.font = textFont;
+        ctx.fillText(" " + l.text, cursorX + prefixWidth, l.y);
       }
       ctx.restore();
 

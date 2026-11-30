@@ -211,31 +211,6 @@ async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
         <StatsCardHtml title="Biggest win">{biggestWin(matches)}</StatsCardHtml>
         <TeamWinratePieCard stats={seatStats} />
         <TeamWinrateCard stats={seatStats} />
-        <StatsCardHtml title="Types of wins" className="md:col-start-4">
-          <>
-            <div class="flex flex-col items-center justify-center gap-1">
-              <span class="text-5xl">{gameResults.bigWins.wins}</span>
-              <span class="text-md">
-                {gameResults.bigWins.procentage.toFixed(2)}%
-              </span>
-              <span class="text-xl">Big wins (50+)</span>
-            </div>
-            <div class="flex flex-col items-center justify-center gap-1">
-              <span class="text-5xl">{gameResults.smallWins.wins}</span>
-              <span class="text-md">
-                {gameResults.smallWins.procentage.toFixed(2)}%
-              </span>
-              <span class="text-xl">Close games</span>
-            </div>
-            <div class="flex h-full flex-col items-center justify-center gap-1">
-              <span class="text-5xl">{gameResults.numOfDraws.draws}</span>
-              <span class="text-md">
-                {gameResults.numOfDraws.procentage.toFixed(2)}%
-              </span>
-              <span class="text-xl">Draws</span>
-            </div>
-          </>
-        </StatsCardHtml>
         <StatsCardHtml title="Most Games Played">
           {playerWithMostGames && (
             <span class="text-sm">

@@ -392,7 +392,7 @@ if (typeof Chart !== "undefined") {
         const y = findCurrentY(ds.data, cursorVal);
         if (y === null) return;
         labels.push({
-          text: (ds.label ?? ""),
+          text: ds.label ?? "",
           color: ds.borderColor ?? "#fff",
           y: chart.scales.y.getPixelForValue(y),
         });

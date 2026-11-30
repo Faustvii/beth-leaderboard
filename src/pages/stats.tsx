@@ -1,6 +1,7 @@
 import { type ChartConfiguration } from "chart.js";
 import { Elysia } from "elysia";
 import { Chart } from "../components/Chart";
+import { DesktopOnlyHtml } from "../components/DesktopOnly";
 import { HeaderHtml } from "../components/header";
 import { LayoutHtml } from "../components/Layout";
 import { MatchResultLink } from "../components/MatchResultLink";
@@ -159,39 +160,42 @@ async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
         </div>
       </div>
       <div class="grid grid-cols-6 gap-3 md:grid-cols-12">
-        <StatsCardHtml title="Season Progress" doubleSize>
-          <div class="flex w-full flex-col gap-3">
-            {lineChartRace.length > 0 ? (
-              <>
-                <div class="flex flex-row gap-2">
-                  <button
-                    id="lineRacePlayBtn"
-                    type="button"
-                    class="rounded-lg bg-blue-500 px-3 py-1 text-sm transition duration-200 hover:bg-blue-600"
-                    _="on click call window.__lineRace.toggle('chartLineRace', 'lineRacePlayBtn')"
-                  >
-                    Play
-                  </button>
-                  <button
-                    type="button"
-                    class="rounded-lg bg-slate-600 px-3 py-1 text-sm transition duration-200 hover:bg-slate-500"
-                    _="on click call window.__lineRace.reset('chartLineRace', 'lineRacePlayBtn')"
-                  >
-                    Reset
-                  </button>
-                </div>
-                <div class="h-96 w-full">
-                  <Chart
-                    id="chartLineRace"
-                    config={lineChartRaceConfig}
-                  ></Chart>
-                </div>
-              </>
-            ) : (
-              <span class="text-sm">No matches yet</span>
-            )}
-          </div>
-        </StatsCardHtml>
+        {/* Desktop-only: the line chart race distorts and is too heavy on phones. */}
+        <DesktopOnlyHtml id="season-progress-template">
+          <StatsCardHtml title="Season Progress" doubleSize>
+            <div class="flex w-full flex-col gap-3">
+              {lineChartRace.length > 0 ? (
+                <>
+                  <div class="flex flex-row gap-2">
+                    <button
+                      id="lineRacePlayBtn"
+                      type="button"
+                      class="rounded-lg bg-blue-500 px-3 py-1 text-sm transition duration-200 hover:bg-blue-600"
+                      _="on click call window.__lineRace.toggle('chartLineRace', 'lineRacePlayBtn')"
+                    >
+                      Play
+                    </button>
+                    <button
+                      type="button"
+                      class="rounded-lg bg-slate-600 px-3 py-1 text-sm transition duration-200 hover:bg-slate-500"
+                      _="on click call window.__lineRace.reset('chartLineRace', 'lineRacePlayBtn')"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                  <div class="h-96 w-full">
+                    <Chart
+                      id="chartLineRace"
+                      config={lineChartRaceConfig}
+                    ></Chart>
+                  </div>
+                </>
+              ) : (
+                <span class="text-sm">No matches yet</span>
+              )}
+            </div>
+          </StatsCardHtml>
+        </DesktopOnlyHtml>
         <StatsCardHtml title="Games">
           <>
             <div class="flex flex-col items-center justify-center gap-2">

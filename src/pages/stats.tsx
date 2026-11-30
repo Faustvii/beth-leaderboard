@@ -211,7 +211,7 @@ async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
         <StatsCardHtml title="Biggest win">{biggestWin(matches)}</StatsCardHtml>
         <TeamWinratePieCard stats={seatStats} />
         <TeamWinrateCard stats={seatStats} />
-        <StatsCardHtml title="Types of wins">
+        <StatsCardHtml title="Types of wins" className="md:col-start-4">
           <>
             <div class="flex flex-col items-center justify-center gap-1">
               <span class="text-5xl">{gameResults.bigWins.wins}</span>

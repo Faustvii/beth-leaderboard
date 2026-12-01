@@ -58,6 +58,7 @@ describe("MatchStatistics.winsBySeat", () => {
     expect(stats.teams.White.label).toBe("Tog/Kantine team");
     expect(stats.teams.White.wins).toBe(2);
     expect(stats.teams.White.procentage).toBe(50);
+    expect(stats.teams.White.games).toBe(4);
     expect(stats.teams.Black.wins).toBe(1);
     expect(stats.draws.count).toBe(1);
   });
@@ -82,5 +83,28 @@ describe("MatchStatistics.playerWinsBySeat", () => {
     expect(stats.teams.White.wins).toBe(1);
     expect(stats.teams.Black.wins).toBe(0);
     expect(stats.totalGames).toBe(3);
+  });
+
+  it("divides team wins by the games played on that team", () => {
+    const stats = MatchStatistics.playerWinsBySeat(
+      [
+        seatedMatch("White"),
+        seatedMatch("Black", {
+          whitePlayerOne: player("c"),
+          blackPlayerOne: player("a"),
+        }),
+      ],
+      "a",
+    );
+    expect(stats.teams.White).toMatchObject({
+      games: 1,
+      wins: 1,
+      procentage: 100,
+    });
+    expect(stats.teams.Black).toMatchObject({
+      games: 1,
+      wins: 1,
+      procentage: 100,
+    });
   });
 });

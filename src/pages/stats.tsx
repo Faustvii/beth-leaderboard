@@ -1,8 +1,12 @@
+import { type ChartConfiguration } from "chart.js";
 import { Elysia } from "elysia";
+import { Chart } from "../components/Chart";
+import { DesktopOnlyHtml } from "../components/DesktopOnly";
 import { HeaderHtml } from "../components/header";
 import { LayoutHtml } from "../components/Layout";
 import { MatchResultLink } from "../components/MatchResultLink";
 import { NavbarHtml } from "../components/Navbar";
+import { RatingSystemPicker } from "../components/RatingSystemPicker";
 import { SeasonPicker } from "../components/SeasonPicker";
 import { StatsCardHtml } from "../components/StatsCard";
 import { TeamWinrateCard } from "../components/TeamWinrateCard";
@@ -14,7 +18,11 @@ import { measure, notEmpty } from "../lib";
 import { skibidiInBetweenText } from "../lib/addMatchSummary.tsx";
 import { getDatePartFromDate } from "../lib/dateUtils";
 import MatchStatistics from "../lib/matchStatistics";
-import { type Match } from "../lib/ratings/rating";
+import {
+  type Match,
+  type Rating,
+  type RatingSystem,
+} from "../lib/ratings/rating";
 import { sideLabel } from "../lib/seats";
 import { getCurrentUser } from "../lib/store.ts";
 
@@ -22,18 +30,21 @@ export const stats = new Elysia({
   prefix: "/stats",
 })
   .use(ctx)
-  .get("/", async ({ html, headers, season }) => {
-    return html(() => statsPage(headers, season));
+  .get("/", async ({ html, headers, season, ratingSystem }) => {
+    return html(() => statsPage(headers, season, ratingSystem));
   });
 
 async function statsPage(
   headers: Record<string, string | null>,
   season: Season,
+  ratingSystem: RatingSystem<Rating>,
 ) {
-  return <LayoutHtml headers={headers}>{page(season)}</LayoutHtml>;
+  return (
+    <LayoutHtml headers={headers}>{page(season, ratingSystem)}</LayoutHtml>
+  );
 }
 
-async function page(season: Season) {
+async function page(season: Season, ratingSystem: RatingSystem<Rating>) {
   const user = getCurrentUser();
   const { elaspedTimeMs, result: matches } = await measure(async () => {
     return await getMatches(season, !!user);
@@ -65,20 +76,126 @@ async function page(season: Season) {
     true,
   );
 
+  console.log("metrics took ", performance.now() - now + "ms  to run");
   const gameResults = MatchStatistics.winsByResult(matches);
   const seatStats = MatchStatistics.winsBySeat(matches);
-  console.log("metrics took ", performance.now() - now + "ms  to run");
+
+  const lineChartRaceTopN = 10;
+  const lineChartRace = MatchStatistics.getLineChartRace(
+    matches,
+    ratingSystem,
+    lineChartRaceTopN,
+  );
+
+  const lineChartRaceConfig: ChartConfiguration = {
+    type: "line",
+    data: {
+      datasets: lineChartRace.map((series) => {
+        const color = colorForPlayerId(series.playerId);
+        return {
+          label: series.name,
+          // Chart.js types require y: number, but at runtime y: null marks
+          // a gap in the line when used with parsing: false.
+          data: series.points as unknown as { x: number; y: number }[],
+          borderColor: color,
+          backgroundColor: color,
+          borderWidth: 2,
+          pointRadius: 0,
+        };
+      }),
+    },
+    options: {
+      parsing: false,
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      layout: { padding: { right: 140, bottom: 32 } },
+      scales: {
+        x: {
+          type: "linear",
+          ticks: { display: false },
+          grid: { color: "rgba(255,255,255,0.05)" },
+        },
+        y: {
+          ticks: {
+            color: "#fffffe",
+            autoSkip: true,
+            maxTicksLimit: 8,
+          },
+          grid: { color: "rgba(255,255,255,0.05)" },
+          title: {
+            display: true,
+            text: "Rating",
+            color: "rgba(255,255,255,0.55)",
+          },
+        },
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false },
+        // @ts-expect-error custom plugin registered in src/components/LineChartRace.tsx
+        lineChartRace: {
+          enabled: true,
+          autoplay: false,
+          totalRaceMs: 75000,
+          windowSize: 50,
+          playButtonId: "lineRacePlayBtn",
+        },
+      },
+    },
+  };
 
   return (
     <>
       <NavbarHtml activePage="stats" />
       <div class="flex flex-row items-center justify-between">
         <HeaderHtml title="Statistics" />
-        <div class="flex-shrink-0">
+        <div class="flex flex-shrink-0 gap-2">
+          <RatingSystemPicker
+            basePath="/stats"
+            season={season}
+            ratingSystem={ratingSystem}
+          />
           <SeasonPicker basePath="/stats" season={season} />
         </div>
       </div>
       <div class="grid grid-cols-6 gap-3 md:grid-cols-12">
+        {/* Desktop-only: the line chart race distorts and is too heavy on phones. */}
+        <DesktopOnlyHtml id="season-progress-template">
+          <StatsCardHtml title="Season Progress" doubleSize>
+            <div class="flex w-full flex-col gap-3">
+              {lineChartRace.length > 0 ? (
+                <>
+                  <div class="flex flex-row gap-2">
+                    <button
+                      id="lineRacePlayBtn"
+                      type="button"
+                      class="rounded-lg bg-blue-500 px-3 py-1 text-sm transition duration-200 hover:bg-blue-600"
+                      _="on click call window.__lineRace.toggle('chartLineRace', 'lineRacePlayBtn')"
+                    >
+                      Play
+                    </button>
+                    <button
+                      type="button"
+                      class="rounded-lg bg-slate-600 px-3 py-1 text-sm transition duration-200 hover:bg-slate-500"
+                      _="on click call window.__lineRace.reset('chartLineRace', 'lineRacePlayBtn')"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                  <div class="h-96 w-full">
+                    <Chart
+                      id="chartLineRace"
+                      config={lineChartRaceConfig}
+                    ></Chart>
+                  </div>
+                </>
+              ) : (
+                <span class="text-sm">No matches yet</span>
+              )}
+            </div>
+          </StatsCardHtml>
+        </DesktopOnlyHtml>
         <StatsCardHtml title="Games">
           <>
             <div class="flex flex-col items-center justify-center gap-2">
@@ -179,6 +296,14 @@ async function page(season: Season) {
       <div class="flex flex-col items-center"></div>
     </>
   );
+}
+
+function colorForPlayerId(id: string) {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  }
+  return `hsl(${hash % 360}, 70%, 60%)`;
 }
 
 async function biggestWin(matches: Match[]) {

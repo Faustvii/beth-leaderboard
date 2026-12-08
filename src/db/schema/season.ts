@@ -18,6 +18,7 @@ export const allTimeSeason: Season = {
 export const ratingSystemTypes = [
   "elo",
   "openskill",
+  "heartbeat",
   "xp",
   "scoreDiff",
   "scoreAvg",

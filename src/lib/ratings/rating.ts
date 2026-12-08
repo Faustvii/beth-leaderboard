@@ -7,6 +7,7 @@ import {
   kitchenThermometer,
   type KitchenThermometerRating,
 } from "./kitchenThermometerRatingSystem";
+import { netWorth, type NetWorthRating } from "./netWorthRatingSystem";
 import { openskill, type OpenskillRating } from "./openskillRatingSystem";
 import { scoreAvg, type ScoreAvgRating } from "./scoreAvgRatingSystem";
 import { scoreDiff, type ScoreDiffRating } from "./scoreDiffRatingSystem";
@@ -32,7 +33,8 @@ export type Rating =
   | UnderdogRating
   | GameCountRating
   | UniqueOpponentsBeatenRating
-  | KitchenThermometerRating;
+  | KitchenThermometerRating
+  | NetWorthRating;
 /* eslint-enable @typescript-eslint/no-duplicate-type-constituents */
 
 export interface RatingSystem<TRating> {
@@ -264,6 +266,8 @@ export function getRatingSystem(type: RatingSystemType): RatingSystem<Rating> {
       return elo() as RatingSystem<Rating>;
     case "kitchenThermometer":
       return kitchenThermometer() as RatingSystem<Rating>;
+    case "netWorth":
+      return netWorth() as RatingSystem<Rating>;
   }
 }
 
@@ -289,6 +293,8 @@ export function prettyRatingSystemType(ratingSystem: RatingSystemType): string {
       return "Unique Opponents Beaten";
     case "kitchenThermometer":
       return "Kitchen Thermometer";
+    case "netWorth":
+      return "Stock Market";
   }
 }
 

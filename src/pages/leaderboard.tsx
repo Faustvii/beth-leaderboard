@@ -63,7 +63,6 @@ const playerQuery = async (
 
   return players.map((player, index) => {
     const changes = ratingChanges.get(player.player.id);
-
     return {
       userId: player.player.id,
       rank: index + 1,

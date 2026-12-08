@@ -185,7 +185,13 @@ export function getPlayerRatingHistory<TRating>(
     [getDatePartFromDate(dayBeforePlayersFirstMatch)]: system.defaultRating,
   };
 
-  for (const match of matches) {
+  // Replay must be chronological: callers may hand us an array that stats
+  // helpers sorted in place (newest-first), so sort a copy before replaying.
+  const orderedMatches = matches.toSorted(
+    (a, b) => a.createdAt.getTime() - b.createdAt.getTime(),
+  );
+
+  for (const match of orderedMatches) {
     ratings = getRatingsAfterMatch(ratings, match, system);
     if (hasPlayer(match, playerId)) {
       const dateOfMatch = getDatePartFromDate(match.createdAt);

@@ -6,6 +6,7 @@ import { cn, hashCode } from "../lib/utils";
 import { DiffIcon } from "./DiffIcon";
 import { HxButton } from "./HxButton";
 import { Rank } from "./Rank";
+import { getRatingVisuals } from "./ratingVisuals";
 
 export const LeaderboardRowHtml = ({
   userId,
@@ -67,16 +68,19 @@ export const LeaderboardRowHtml = ({
         </div>
       </td>
       <td class="px-1 py-4 md:px-3 lg:px-6">
-        <span>{ratingSystem.toString(rating)}</span>
-        <DiffIcon
-          before={
-            ratingBefore !== undefined
-              ? ratingSystem.toNumber(ratingBefore)
-              : undefined
-          }
-          after={ratingSystem.toNumber(rating)}
-          isHigherBetter={true}
-        />
+        <span class="inline-flex items-center">
+          {getRatingVisuals(ratingSystem.type).Cell?.({
+            row: {
+              userId,
+              name,
+              rating,
+              ratingBefore,
+              lastPlayed,
+              latestPlayerResults,
+            },
+            ratingSystem,
+          })}
+        </span>
       </td>
     </tr>
   );

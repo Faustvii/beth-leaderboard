@@ -61,8 +61,8 @@ export function scoreAvg(): RatingSystem<ScoreAvgRating> {
       return rating.count === 0 ? 0 : Math.floor(rating.diff / rating.count);
     },
 
-    toString(rating: ScoreAvgRating) {
-      return this.toNumber(rating).toString();
+    toVisual(rating: ScoreAvgRating) {
+      return <span>{this.toNumber(rating)}</span>;
     },
   };
 }

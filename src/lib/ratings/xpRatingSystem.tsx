@@ -101,12 +101,12 @@ export function xp(config?: XPConfig): RatingSystem<XPRating> {
       return [...winningTeamAfter, ...loosingTeam];
     },
 
-    toNumber(xp: XPRating) {
-      return calculateLevel(xp);
+    toNumber(rating: XPRating) {
+      return calculateLevel(rating);
     },
 
-    toString(xp: XPRating) {
-      return this.toNumber(xp).toString();
+    toVisual(rating: XPRating) {
+      return <span>{this.toNumber(rating)}</span>;
     },
   };
 }

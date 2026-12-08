@@ -82,8 +82,8 @@ export function openskill(options?: Options): RatingSystem<OpenskillRating> {
       return Math.floor(ordinal(rating, selectedOptions));
     },
 
-    toString(rating: OpenskillRating) {
-      return this.toNumber(rating).toString();
+    toVisual(rating: OpenskillRating) {
+      return <span>{this.toNumber(rating)}</span>;
     },
   };
 }

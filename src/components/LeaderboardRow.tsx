@@ -67,16 +67,7 @@ export const LeaderboardRowHtml = ({
         </div>
       </td>
       <td class="whitespace-nowrap px-1 py-4 md:px-3 lg:px-6">
-        <span>{ratingSystem.toString(rating)}</span>
-        <DiffIcon
-          before={
-            ratingBefore !== undefined
-              ? ratingSystem.toNumber(ratingBefore)
-              : undefined
-          }
-          after={ratingSystem.toNumber(rating)}
-          isHigherBetter={true}
-        />
+        {ratingSystem.toVisual(rating)}
       </td>
     </tr>
   );

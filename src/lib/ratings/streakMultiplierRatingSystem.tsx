@@ -107,8 +107,8 @@ export function streakMultiplier(
       return rating.points;
     },
 
-    toString(rating: StreakMultiplierRating) {
-      return this.toNumber(rating).toString();
+    toVisual(rating: StreakMultiplierRating) {
+      return <span>{this.toNumber(rating)}</span>;
     },
   };
 }

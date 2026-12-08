@@ -42,7 +42,7 @@ export interface RatingSystem<TRating> {
   defaultRating: TRating;
   rateMatch: (match: MatchWithRatings<TRating>) => PlayerWithRating<TRating>[];
   toNumber: (rating: TRating) => number;
-  toString: (rating: TRating) => string;
+  toVisual: (rating: TRating) => JSX.Element;
 }
 
 export interface PlayerWithRating<TRating> {

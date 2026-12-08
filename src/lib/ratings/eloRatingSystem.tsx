@@ -128,12 +128,12 @@ export function elo(config?: EloConfig): RatingSystem<EloRating> {
       return result;
     },
 
-    toNumber(score: EloRating) {
-      return Math.floor(score);
+    toNumber(rating: EloRating) {
+      return Math.floor(rating);
     },
 
-    toString(score: EloRating) {
-      return this.toNumber(score).toString();
+    toVisual(rating: EloRating) {
+      return <span>{this.toNumber(rating)}</span>;
     },
   };
 }

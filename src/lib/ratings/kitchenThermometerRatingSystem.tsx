@@ -114,17 +114,20 @@ export function kitchenThermometer(
       return rating;
     },
 
-    toString(heat: KitchenThermometerRating) {
-      if (heat >= 200) return "Roasted";
-      if (heat >= 175) return "Flash Fried";
-      if (heat >= 140) return "Broiling";
-      if (heat >= 110) return "Boiling Point";
-      if (heat >= 90) return "Sizzling";
-      if (heat >= 75) return "Simmering";
-      if (heat >= 45) return "Lukewarm";
-      if (heat >= 20) return "Room Temp";
-      if (heat >= 15) return "Chilled";
-      return "Deep Freeze";
+    toVisual(rating: KitchenThermometerRating) {
+      const getHeat = (heat: KitchenThermometerRating) => {
+        if (heat >= 200) return "Roasted";
+        if (heat >= 175) return "Flash Fried";
+        if (heat >= 140) return "Broiling";
+        if (heat >= 110) return "Boiling Point";
+        if (heat >= 90) return "Sizzling";
+        if (heat >= 75) return "Simmering";
+        if (heat >= 45) return "Lukewarm";
+        if (heat >= 20) return "Room Temp";
+        if (heat >= 15) return "Chilled";
+        return "Deep Freeze";
+      };
+      return <span>{getHeat(rating)}</span>;
     },
   };
 }

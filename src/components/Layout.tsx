@@ -8,7 +8,8 @@ type LayoutProps = PropsWithChildren & {
 };
 
 export const LayoutHtml = ({ children, headers }: LayoutProps) => {
-  if (isHxRequest(headers)) {
+  const isHistoryRestore = headers["hx-history-restore-request"] === "true";
+  if (isHxRequest(headers) && !isHistoryRestore) {
     return <>{children}</>;
   }
   return (

@@ -63,12 +63,55 @@ export function kda(): RatingSystem<KdaRating> {
     },
 
     toVisual(rating: KdaRating) {
+      const ratio =
+        rating.losses === 0
+          ? rating.wins > 0
+            ? "∞"
+            : "0.00"
+          : (rating.wins / rating.losses).toFixed(2);
+
+      const stat = (
+        emoji: string,
+        label: string,
+        value: number,
+        color: string,
+      ): JSX.Element => (
+        <span
+          title={label}
+          class={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-sm font-bold ring-1 ring-inset ${color}`}
+        >
+          <span class="text-xs leading-none">{emoji}</span>
+          {value}
+        </span>
+      );
+
       return (
-        <>
-          <span class="font-semibold text-green-500">{rating.wins}</span>/
-          <span class="font-semibold text-red-500">{rating.losses}</span>/
-          <span class="font-semibold text-white">{rating.draws}</span>
-        </>
+        <span class="inline-flex items-center gap-1 whitespace-nowrap">
+          {stat(
+            "🏆",
+            "Wins",
+            rating.wins,
+            "bg-green-500/15 text-green-400 ring-green-500/30",
+          )}
+          {stat(
+            "💀",
+            "Losses",
+            rating.losses,
+            "bg-red-500/15 text-red-400 ring-red-500/30",
+          )}
+          {stat(
+            "🤝",
+            "Draws",
+            rating.draws,
+            "bg-slate-500/15 text-slate-300 ring-slate-500/30",
+          )}
+          <span
+            title="Win/Loss ratio"
+            class="font-mono ml-0.5 rounded-md bg-primary/20 px-1.5 py-0.5 text-xs font-bold text-primary ring-1 ring-inset ring-primary/40"
+          >
+            {ratio}
+          </span>
+        </span>
       );
     },
   };

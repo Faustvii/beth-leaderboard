@@ -26,6 +26,7 @@ export const ratingSystemTypes = [
   "gameCount",
   "uniqueOpponentsBeaten",
   "kitchenThermometer",
+  "kda",
 ] as const;
 
 export const seasonsTbl = sqliteTable(

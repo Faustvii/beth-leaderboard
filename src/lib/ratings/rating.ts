@@ -3,6 +3,7 @@ import { getDatePartFromDate, subtractDays } from "../dateUtils";
 import { isDefined } from "../utils";
 import { elo, type EloRating } from "./eloRatingSystem";
 import { gameCount, type GameCountRating } from "./gameCountRatingSystem";
+import { kda, type KdaRating } from "./kdaRatingSystem";
 import {
   kitchenThermometer,
   type KitchenThermometerRating,
@@ -32,7 +33,8 @@ export type Rating =
   | UnderdogRating
   | GameCountRating
   | UniqueOpponentsBeatenRating
-  | KitchenThermometerRating;
+  | KitchenThermometerRating
+  | KdaRating;
 /* eslint-enable @typescript-eslint/no-duplicate-type-constituents */
 
 export interface RatingSystem<TRating> {
@@ -258,6 +260,8 @@ export function getRatingSystem(type: RatingSystemType): RatingSystem<Rating> {
       return elo() as RatingSystem<Rating>;
     case "kitchenThermometer":
       return kitchenThermometer() as RatingSystem<Rating>;
+    case "kda":
+      return kda() as RatingSystem<Rating>;
   }
 }
 
@@ -283,6 +287,8 @@ export function prettyRatingSystemType(ratingSystem: RatingSystemType): string {
       return "Unique Opponents Beaten";
     case "kitchenThermometer":
       return "Kitchen Thermometer";
+    case "kda":
+      return "Kill/Death/Assist";
   }
 }
 

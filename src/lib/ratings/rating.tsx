@@ -3,6 +3,10 @@ import { getDatePartFromDate, subtractDays } from "../dateUtils";
 import { isDefined } from "../utils";
 import { elo, type EloRating } from "./eloRatingSystem";
 import { gameCount, type GameCountRating } from "./gameCountRatingSystem";
+import {
+  heartbeatRatingSystem,
+  type HeartbeatRating,
+} from "./heartbeatRatingSystem";
 import { kda, type KdaRating } from "./kdaRatingSystem";
 import {
   kitchenThermometer,
@@ -29,6 +33,7 @@ export type Rating =
   | ScoreDiffRating
   | ScoreAvgRating
   | OpenskillRating
+  | HeartbeatRating
   | StreakMultiplierRating
   | UnderdogRating
   | GameCountRating
@@ -247,6 +252,8 @@ export function getRatingSystem(type: RatingSystemType): RatingSystem<Rating> {
       return xp() as RatingSystem<Rating>;
     case "openskill":
       return openskill() as RatingSystem<Rating>;
+    case "heartbeat":
+      return heartbeatRatingSystem() as RatingSystem<Rating>;
     case "streakMultiplier":
       return streakMultiplier() as RatingSystem<Rating>;
     case "underdog":
@@ -268,6 +275,8 @@ export function prettyRatingSystemType(ratingSystem: RatingSystemType): string {
   switch (ratingSystem) {
     case "openskill":
       return "OpenSkill";
+    case "heartbeat":
+      return "Heartbeat";
     case "elo":
       return "ELO";
     case "xp":

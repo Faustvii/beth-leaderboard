@@ -162,8 +162,8 @@ export function underdog(
       return rating;
     },
 
-    toString(rating: UnderdogRating) {
-      return this.toNumber(rating).toString();
+    toVisual(rating: UnderdogRating) {
+      return <span>{this.toNumber(rating)}</span>;
     },
   };
 }

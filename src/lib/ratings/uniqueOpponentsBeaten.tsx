@@ -48,8 +48,8 @@ export function uniqueOpponentsBeaten(): RatingSystem<UniqueOpponentsBeatenRatin
       return rating.length;
     },
 
-    toString(rating: UniqueOpponentsBeatenRating) {
-      return this.toNumber(rating).toString();
+    toVisual(rating: UniqueOpponentsBeatenRating) {
+      return <span>{this.toNumber(rating)}</span>;
     },
   };
 }

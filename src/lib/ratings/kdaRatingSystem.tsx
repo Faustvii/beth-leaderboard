@@ -62,8 +62,14 @@ export function kda(): RatingSystem<KdaRating> {
       return rating.wins / rating.losses;
     },
 
-    toString(rating: KdaRating) {
-      return `${rating.wins}/${rating.losses}/${rating.draws}`;
+    toVisual(rating: KdaRating) {
+      return (
+        <>
+          <span class="font-semibold text-green-500">{rating.wins}</span>/
+          <span class="font-semibold text-red-500">{rating.losses}</span>/
+          <span class="font-semibold text-white">{rating.draws}</span>
+        </>
+      );
     },
   };
 }

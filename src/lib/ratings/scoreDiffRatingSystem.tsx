@@ -56,8 +56,8 @@ export function scoreDiff(): RatingSystem<ScoreDiffRating> {
       return rating;
     },
 
-    toString(rating: ScoreDiffRating) {
-      return this.toNumber(rating).toString();
+    toVisual(rating: ScoreDiffRating) {
+      return <span>{this.toNumber(rating)}</span>;
     },
   };
 }

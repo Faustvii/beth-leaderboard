@@ -8,15 +8,12 @@ type LayoutProps = PropsWithChildren & {
 };
 
 export const LayoutHtml = ({ children, headers }: LayoutProps) => {
+  if (isHxRequest(headers)) {
+    return <>{children}</>;
+  }
   return (
-    <>
-      {isHxRequest(headers) ? (
-        <MainContainer>{children}</MainContainer>
-      ) : (
-        <BaseHtml>
-          <MainContainer>{children}</MainContainer>
-        </BaseHtml>
-      )}
-    </>
+    <BaseHtml>
+      <MainContainer>{children}</MainContainer>
+    </BaseHtml>
   );
 };

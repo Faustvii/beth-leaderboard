@@ -1,3 +1,4 @@
+import { RatingVisualWithDiff } from "../../components/RatingVisualWithDiff";
 import { isDefined } from "../utils";
 import {
   type MatchWithRatings,
@@ -162,8 +163,16 @@ export function underdog(
       return rating;
     },
 
-    toVisual(rating: UnderdogRating) {
-      return <span>{this.toNumber(rating)}</span>;
+    toVisual(rating: UnderdogRating, ratingBefore: UnderdogRating | undefined) {
+      return (
+        <RatingVisualWithDiff
+          ratingLabel={this.toNumber(rating).toString()}
+          rating={this.toNumber(rating)}
+          ratingBefore={
+            isDefined(ratingBefore) ? this.toNumber(ratingBefore) : undefined
+          }
+        />
+      );
     },
   };
 }

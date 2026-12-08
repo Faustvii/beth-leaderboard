@@ -1,3 +1,4 @@
+import { RatingVisualWithDiff } from "../../components/RatingVisualWithDiff";
 import { isDefined } from "../utils";
 import {
   type MatchWithRatings,
@@ -56,8 +57,19 @@ export function scoreDiff(): RatingSystem<ScoreDiffRating> {
       return rating;
     },
 
-    toVisual(rating: ScoreDiffRating) {
-      return <span>{this.toNumber(rating)}</span>;
+    toVisual(
+      rating: ScoreDiffRating,
+      ratingBefore: ScoreDiffRating | undefined,
+    ) {
+      return (
+        <RatingVisualWithDiff
+          ratingLabel={this.toNumber(rating).toString()}
+          rating={this.toNumber(rating)}
+          ratingBefore={
+            isDefined(ratingBefore) ? this.toNumber(ratingBefore) : undefined
+          }
+        />
+      );
     },
   };
 }

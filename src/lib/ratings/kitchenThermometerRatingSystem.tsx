@@ -114,7 +114,10 @@ export function kitchenThermometer(
       return rating;
     },
 
-    toVisual(rating: KitchenThermometerRating) {
+    toVisual(
+      rating: KitchenThermometerRating,
+      _ratingBefore: KitchenThermometerRating | undefined,
+    ) {
       const getHeat = (heat: KitchenThermometerRating) => {
         if (heat >= 200) return "Roasted";
         if (heat >= 175) return "Flash Fried";

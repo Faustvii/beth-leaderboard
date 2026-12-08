@@ -1,3 +1,4 @@
+import { RatingVisualWithDiff } from "../../components/RatingVisualWithDiff";
 import { isDefined } from "../utils";
 import {
   type MatchWithRatings,
@@ -107,8 +108,19 @@ export function streakMultiplier(
       return rating.points;
     },
 
-    toVisual(rating: StreakMultiplierRating) {
-      return <span>{this.toNumber(rating)}</span>;
+    toVisual(
+      rating: StreakMultiplierRating,
+      ratingBefore: StreakMultiplierRating | undefined,
+    ) {
+      return (
+        <RatingVisualWithDiff
+          ratingLabel={this.toNumber(rating).toString()}
+          rating={this.toNumber(rating)}
+          ratingBefore={
+            isDefined(ratingBefore) ? this.toNumber(ratingBefore) : undefined
+          }
+        />
+      );
     },
   };
 }

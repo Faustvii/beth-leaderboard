@@ -1,3 +1,4 @@
+import { RatingVisualWithDiff } from "../../components/RatingVisualWithDiff";
 import { isDefined } from "../utils";
 import {
   type MatchWithRatings,
@@ -132,8 +133,16 @@ export function elo(config?: EloConfig): RatingSystem<EloRating> {
       return Math.floor(rating);
     },
 
-    toVisual(rating: EloRating) {
-      return <span>{this.toNumber(rating)}</span>;
+    toVisual(rating: EloRating, ratingBefore: EloRating | undefined) {
+      return (
+        <RatingVisualWithDiff
+          ratingLabel={this.toNumber(rating).toString()}
+          rating={this.toNumber(rating)}
+          ratingBefore={
+            isDefined(ratingBefore) ? this.toNumber(ratingBefore) : undefined
+          }
+        />
+      );
     },
   };
 }

@@ -64,11 +64,5 @@ export function scoreAvg(): RatingSystem<ScoreAvgRating> {
     toString(rating: ScoreAvgRating) {
       return this.toNumber(rating).toString();
     },
-
-    equals(a: ScoreAvgRating | undefined, b: ScoreAvgRating | undefined) {
-      if (a === undefined && b === undefined) return true;
-      if (a === undefined || b === undefined) return false;
-      return this.toNumber(a) === this.toNumber(b);
-    },
   };
 }

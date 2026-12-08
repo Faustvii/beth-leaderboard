@@ -108,9 +108,5 @@ export function xp(config?: XPConfig): RatingSystem<XPRating> {
     toString(xp: XPRating) {
       return this.toNumber(xp).toString();
     },
-
-    equals(a: XPRating | undefined, b: XPRating | undefined) {
-      return a === b;
-    },
   };
 }

@@ -110,12 +110,5 @@ export function streakMultiplier(
     toString(rating: StreakMultiplierRating) {
       return this.toNumber(rating).toString();
     },
-
-    equals(
-      a: StreakMultiplierRating | undefined,
-      b: StreakMultiplierRating | undefined,
-    ) {
-      return a?.points === b?.points;
-    },
   };
 }

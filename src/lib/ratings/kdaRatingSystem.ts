@@ -65,12 +65,5 @@ export function kda(): RatingSystem<KdaRating> {
     toString(rating: KdaRating) {
       return `${rating.wins}/${rating.losses}/${rating.draws}`;
     },
-
-    equals(a: KdaRating | undefined, b: KdaRating | undefined) {
-      return (
-        this.toNumber(a ?? this.defaultRating) ===
-        this.toNumber(b ?? this.defaultRating)
-      );
-    },
   };
 }

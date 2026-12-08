@@ -51,12 +51,5 @@ export function uniqueOpponentsBeaten(): RatingSystem<UniqueOpponentsBeatenRatin
     toString(rating: UniqueOpponentsBeatenRating) {
       return this.toNumber(rating).toString();
     },
-
-    equals(
-      a: UniqueOpponentsBeatenRating | undefined,
-      b: UniqueOpponentsBeatenRating | undefined,
-    ) {
-      return a?.length === b?.length;
-    },
   };
 }

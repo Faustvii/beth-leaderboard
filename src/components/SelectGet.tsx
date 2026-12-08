@@ -23,9 +23,8 @@ export const SelectGet = ({
     _={`on change
         set targetUrl to event.srcElement.value
         fetch \`\${targetUrl}\`
-        then put it after ${target ?? "#mainContainer"}
-        then remove ${target ?? "#mainContainer"}
-        then call htmx.process(document.body)`}
+        then put it into ${target ?? "#mainContainer"}
+        then call htmx.process(${target ?? "#mainContainer"})`}
   >
     {options.map((x, i) => (
       <option

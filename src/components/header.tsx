@@ -7,6 +7,10 @@ interface HeaderHtmlProps {
 
 export const HeaderHtml = ({ title, className }: HeaderHtmlProps) => (
   <>
-    <h1 class={cn("p-5 text-start text-4xl font-bold", className)}>{title}</h1>
+    <h1
+      class={cn("hidden p-5 text-start text-4xl font-bold md:block", className)}
+    >
+      {title}
+    </h1>
   </>
 );

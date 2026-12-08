@@ -4,7 +4,7 @@ interface Props {
 }
 
 export const MatchResultLink = ({ children, matchId }: Props) => (
-  <a class="underline" href={`/result/${matchId}`}>
+  <a class="underline" href={`/result/${matchId}`} hx-target="#mainContainer">
     {children}
   </a>
 );

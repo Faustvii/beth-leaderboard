@@ -67,7 +67,7 @@ export const LeaderboardRowHtml = ({
         </div>
       </td>
       <td class="whitespace-nowrap px-1 py-4 md:px-3 lg:px-6">
-        {ratingSystem.toVisual(rating)}
+        {ratingSystem.toVisual(rating, ratingBefore)}
       </td>
     </tr>
   );

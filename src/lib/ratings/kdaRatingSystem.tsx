@@ -62,7 +62,7 @@ export function kda(): RatingSystem<KdaRating> {
       return rating.wins / rating.losses;
     },
 
-    toVisual(rating: KdaRating) {
+    toVisual(rating: KdaRating, _ratingBefore: KdaRating | undefined) {
       const ratio =
         rating.losses === 0
           ? rating.wins > 0

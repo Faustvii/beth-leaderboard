@@ -1,5 +1,6 @@
 import { ordinal, rate, rating } from "openskill";
 import { type Options, type Rating } from "openskill/dist/types";
+import { RatingVisualWithDiff } from "../../components/RatingVisualWithDiff";
 import { isDefined } from "../utils";
 import {
   type MatchWithRatings,
@@ -82,8 +83,19 @@ export function openskill(options?: Options): RatingSystem<OpenskillRating> {
       return Math.floor(ordinal(rating, selectedOptions));
     },
 
-    toVisual(rating: OpenskillRating) {
-      return <span>{this.toNumber(rating)}</span>;
+    toVisual(
+      rating: OpenskillRating,
+      ratingBefore: OpenskillRating | undefined,
+    ) {
+      return (
+        <RatingVisualWithDiff
+          ratingLabel={this.toNumber(rating).toString()}
+          rating={this.toNumber(rating)}
+          ratingBefore={
+            isDefined(ratingBefore) ? this.toNumber(ratingBefore) : undefined
+          }
+        />
+      );
     },
   };
 }

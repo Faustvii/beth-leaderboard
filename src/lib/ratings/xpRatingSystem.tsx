@@ -1,3 +1,4 @@
+import { RatingVisualWithDiff } from "../../components/RatingVisualWithDiff";
 import { isDefined } from "../utils";
 import {
   type MatchWithRatings,
@@ -105,8 +106,16 @@ export function xp(config?: XPConfig): RatingSystem<XPRating> {
       return calculateLevel(rating);
     },
 
-    toVisual(rating: XPRating) {
-      return <span>{this.toNumber(rating)}</span>;
+    toVisual(rating: XPRating, ratingBefore: XPRating | undefined) {
+      return (
+        <RatingVisualWithDiff
+          ratingLabel={this.toNumber(rating).toString()}
+          rating={this.toNumber(rating)}
+          ratingBefore={
+            isDefined(ratingBefore) ? this.toNumber(ratingBefore) : undefined
+          }
+        />
+      );
     },
   };
 }

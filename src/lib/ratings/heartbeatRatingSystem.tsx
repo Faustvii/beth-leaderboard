@@ -1,3 +1,4 @@
+import { DiffIcon } from "../../components/DiffIcon";
 import { isDefined } from "../utils";
 import { openskill } from "./openskillRatingSystem";
 import {
@@ -86,11 +87,21 @@ export function heartbeatRatingSystem(): RatingSystem<HeartbeatRating> {
       return count;
     },
 
-    toVisual(rating: HeartbeatRating) {
+    toVisual(
+      rating: HeartbeatRating,
+      ratingBefore: HeartbeatRating | undefined,
+    ) {
       return (
         <span>
-          {this.toNumber(rating)}
-          <Sparkline values={rating.history.map((entry) => entry.value)} />
+          <Sparkline values={rating.history} />
+          <span class="ml-2">{this.toNumber(rating)}</span>
+          <DiffIcon
+            before={
+              isDefined(ratingBefore) ? this.toNumber(ratingBefore) : undefined
+            }
+            after={this.toNumber(rating)}
+            isHigherBetter={true}
+          />
         </span>
       );
     },
@@ -178,7 +189,7 @@ export function Sparkline({
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
-      class="ml-2 inline-block align-middle"
+      class="inline-block align-middle"
       aria-hidden="true"
     >
       <line

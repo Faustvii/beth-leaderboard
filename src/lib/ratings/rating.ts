@@ -43,7 +43,6 @@ export interface RatingSystem<TRating> {
   rateMatch: (match: MatchWithRatings<TRating>) => PlayerWithRating<TRating>[];
   toNumber: (rating: TRating) => number;
   toString: (rating: TRating) => string;
-  equals: (a: TRating | undefined, b: TRating | undefined) => boolean;
 }
 
 export interface PlayerWithRating<TRating> {

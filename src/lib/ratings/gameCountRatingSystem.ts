@@ -34,9 +34,5 @@ export function gameCount(): RatingSystem<GameCountRating> {
     toString(rating: GameCountRating) {
       return this.toNumber(rating).toString();
     },
-
-    equals(a: GameCountRating | undefined, b: GameCountRating | undefined) {
-      return a === b;
-    },
   };
 }

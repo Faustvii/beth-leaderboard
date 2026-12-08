@@ -126,12 +126,5 @@ export function kitchenThermometer(
       if (heat >= 15) return "Chilled";
       return "Deep Freeze";
     },
-
-    equals(
-      a: KitchenThermometerRating | undefined,
-      b: KitchenThermometerRating | undefined,
-    ) {
-      return a === b;
-    },
   };
 }

@@ -85,11 +85,5 @@ export function openskill(options?: Options): RatingSystem<OpenskillRating> {
     toString(rating: OpenskillRating) {
       return this.toNumber(rating).toString();
     },
-
-    equals(a: OpenskillRating | undefined, b: OpenskillRating | undefined) {
-      if (a === undefined && b === undefined) return true;
-      if (a === undefined || b === undefined) return false;
-      return a.sigma === b.sigma && a.mu === b.mu;
-    },
   };
 }

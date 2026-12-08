@@ -59,9 +59,5 @@ export function scoreDiff(): RatingSystem<ScoreDiffRating> {
     toString(rating: ScoreDiffRating) {
       return this.toNumber(rating).toString();
     },
-
-    equals(a: ScoreDiffRating | undefined, b: ScoreDiffRating | undefined) {
-      return a === b;
-    },
   };
 }

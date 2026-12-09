@@ -15,7 +15,7 @@ export async function FilterBar({
   timeInterval,
 }: {
   basePath: string;
-  season: Season | { id: number };
+  season: Season;
   ratingSystem?: RatingSystem<Rating>;
   timeInterval?: TimeInterval;
 }) {
@@ -33,7 +33,7 @@ export async function FilterBar({
         ratingSystem={ratingSystem}
         timeInterval={timeInterval}
       />
-      {ratingSystem && (
+      {ratingSystem && season.allowOtherRatingSystems && (
         <RatingSystemPicker
           basePath={basePath}
           season={season}

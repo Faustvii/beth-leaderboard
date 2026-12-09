@@ -1,0 +1,1 @@
+ALTER TABLE `season` ADD `allowOtherRatingSystems` integer DEFAULT true NOT NULL;

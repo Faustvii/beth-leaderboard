@@ -114,6 +114,20 @@ export const SeasonForm = ({
             </option>
           </select>
         </div>
+        <div class="flex w-full flex-col">
+          <label for="allowOtherRatingSystems" class="truncate font-semibold">
+            Allow other rating systems
+          </label>
+          <input
+            id="allowOtherRatingSystems"
+            name="allowOtherRatingSystems"
+            form={formId}
+            class="h-[34px] rounded-sm px-2 py-1 text-black"
+            type="checkbox"
+            value="true"
+            checked={season?.allowOtherRatingSystems ?? true}
+          />
+        </div>
         {actionButtons}
       </div>
       <div id="errors" class="text-red-500"></div>

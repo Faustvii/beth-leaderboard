@@ -46,6 +46,7 @@ export const Season = new Elysia({
           endAt: new Date(body.seasonEnd),
           ratingSystem: body.ratingSystem,
           ratingEventSystem: body.ratingEventSystem,
+          allowOtherRatingSystems: body.allowOtherRatingSystems === "true",
         })
         .where(eq(seasonsTbl.id, Number(body.seasonId)));
 
@@ -59,6 +60,7 @@ export const Season = new Elysia({
         seasonEnd: t.String({ minLength: 1 }),
         ratingSystem: ratingSystemTypesEnum,
         ratingEventSystem: t.Enum({ none: "none", quest: "quest" }),
+        allowOtherRatingSystems: t.Optional(t.String()),
       }),
     },
   )
@@ -72,6 +74,7 @@ export const Season = new Elysia({
         endAt: new Date(body.seasonEnd),
         ratingSystem: body.ratingSystem,
         ratingEventSystem: body.ratingEventSystem,
+        allowOtherRatingSystems: body.allowOtherRatingSystems === "true",
       };
 
       await writeDb.insert(seasonsTbl).values(seasonToInsert);
@@ -109,6 +112,7 @@ export const Season = new Elysia({
         seasonEnd: t.String({ minLength: 1 }),
         ratingSystem: ratingSystemTypesEnum,
         ratingEventSystem: t.Enum({ none: "none", quest: "quest" }),
+        allowOtherRatingSystems: t.Optional(t.String()),
       }),
     },
   )

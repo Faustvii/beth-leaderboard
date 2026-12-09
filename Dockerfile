@@ -24,6 +24,7 @@ COPY . .
 ENV NODE_ENV=production
 RUN bun build --compile --sourcemap --target=bun ./src/main.ts --outfile leaderboard
 RUN bun tw
+RUN bun run client:build
 
 # copy production dependencies and source code into final image
 FROM base AS release

@@ -65,11 +65,13 @@ async function page(
             season={season}
             ratingSystem={ratingSystem}
           />
-          <RatingSystemPicker
-            basePath={`/result/${matchId}`}
-            season={season}
-            ratingSystem={ratingSystem}
-          />
+          {season.allowOtherRatingSystems && (
+            <RatingSystemPicker
+              basePath={`/result/${matchId}`}
+              season={season}
+              ratingSystem={ratingSystem}
+            />
+          )}
         </div>
       </div>
       <MatchDescription match={match} />

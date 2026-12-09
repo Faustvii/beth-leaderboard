@@ -12,6 +12,7 @@ export const allTimeSeason: Season = {
   endAt: new Date(32503676400000), // 3000-01-01
   ratingSystem: "openskill",
   ratingEventSystem: "none",
+  allowOtherRatingSystems: true,
 };
 
 export const ratingSystemTypes = [
@@ -46,6 +47,11 @@ export const seasonsTbl = sqliteTable(
     })
       .notNull()
       .default("none"),
+    allowOtherRatingSystems: integer("allowOtherRatingSystems", {
+      mode: "boolean",
+    })
+      .notNull()
+      .default(true),
   },
   (table) => {
     return {

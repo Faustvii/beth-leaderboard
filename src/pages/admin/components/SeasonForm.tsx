@@ -1,6 +1,5 @@
 import { ratingSystemTypes, type Season } from "../../../db/schema/season";
 import { prettyRatingSystemType } from "../../../lib/ratings/rating";
-import { cn } from "../../../lib/utils";
 
 interface SeasonFormProps {
   formId: string;
@@ -29,9 +28,7 @@ export const SeasonForm = ({
       hx-ext="response-targets"
       hx-target-400="#errors"
     >
-      <div
-        class={cn("mt-3 flex flex-col gap-3 py-2", !season && "xl:flex-row")}
-      >
+      <div class="mt-3 flex flex-col gap-3 py-2">
         <div class="flex w-full flex-col">
           <label for="seasonName" class="font-semibold">
             Season name
@@ -114,22 +111,20 @@ export const SeasonForm = ({
             </option>
           </select>
         </div>
-        <div class="flex w-full flex-col">
-          <label for="allowOtherRatingSystems" class="truncate font-semibold">
-            Allow other rating systems
-          </label>
-          <input
-            id="allowOtherRatingSystems"
-            name="allowOtherRatingSystems"
-            form={formId}
-            class="h-[34px] rounded-sm px-2 py-1 text-black"
-            type="checkbox"
-            value="true"
-            checked={season?.allowOtherRatingSystems ?? true}
-          />
-        </div>
-        {actionButtons}
       </div>
+      <label for="allowOtherRatingSystems" class="mt-3 flex items-center gap-2">
+        <input
+          id="allowOtherRatingSystems"
+          name="allowOtherRatingSystems"
+          form={formId}
+          class="h-4 w-4 rounded border-gray-600 bg-gray-700 text-teal-700 focus:ring-teal-700"
+          type="checkbox"
+          value="true"
+          checked={season?.allowOtherRatingSystems ?? true}
+        />
+        <span class="truncate font-semibold">Allow other rating systems</span>
+      </label>
+      {actionButtons}
       <div id="errors" class="text-red-500"></div>
       {season && <input hidden name="seasonId" value={season.id.toString()} />}
     </form>

@@ -13,9 +13,8 @@ import { seasonsTbl } from "../../db/schema/index";
 import { ratingSystemTypes } from "../../db/schema/season";
 import { redirect } from "../../lib";
 import { syncIfLocal } from "../../lib/dbHelpers";
-import { EditSeasonModal } from "./components/EditSeasonModal";
 import { ExistingSeasons } from "./components/ExistingSeasons";
-import { SeasonForm } from "./components/SeasonForm";
+import { SeasonModal } from "./components/SeasonModal";
 
 const ratingSystemTypesEnum = t.Enum(
   Object.fromEntries(ratingSystemTypes.map((type) => [type, type])),
@@ -28,12 +27,71 @@ export const Season = new Elysia({
   .get("/", async ({ html, headers }) => {
     return html(() => seasonPage(headers));
   })
+  .get("new", async () => {
+    const seasons = await getSeasons();
+    return (
+      <SeasonModal
+        id="new-season-modal"
+        closeEvent="closeNewSeasonModal"
+        title="New season"
+        formId="newSeason"
+        amountOfSeasons={seasons.length}
+        actionButtons={
+          <div class="mt-3 flex justify-end gap-3">
+            <button
+              type="button"
+              class="rounded-lg bg-red-700 p-2"
+              _="on click trigger closeNewSeasonModal"
+            >
+              Cancel
+            </button>
+            <button
+              hx-post="/admin/season"
+              hx-indicator=".progress-bar"
+              type="submit"
+              class="rounded-lg bg-teal-700 p-2"
+            >
+              Create
+            </button>
+          </div>
+        }
+      />
+    );
+  })
   .get(":id", async ({ params: { id } }) => {
     const seasonToEdit = await getSeason(Number(id));
 
     if (!seasonToEdit) return;
 
-    return <EditSeasonModal season={seasonToEdit} />;
+    return (
+      <SeasonModal
+        id="edit-season-modal"
+        closeEvent="closeEditModal"
+        title="Edit season"
+        formId={`edit-season-${seasonToEdit.id}-form`}
+        season={seasonToEdit}
+        actionButtons={
+          <div class="mt-3 flex justify-end gap-3">
+            <button
+              type="button"
+              class="rounded-lg bg-red-700 p-2"
+              _="on click trigger closeEditModal"
+            >
+              Cancel
+            </button>
+            <button
+              hx-put="/admin/season"
+              type="submit"
+              class="rounded-lg bg-teal-700 p-2"
+              hx-indicator=".progress-bar"
+              _="on click set my.innerText to 'Saving...' then wait for htmx:afterRequest then set my.innerText to 'Save'"
+            >
+              Save
+            </button>
+          </div>
+        }
+      />
+    );
   })
   .put(
     "/",
@@ -132,24 +190,21 @@ async function page() {
   return (
     <>
       <NavbarHtml activePage="admin" />
-      <HeaderHtml title="Seasons" />
+      <div class="flex flex-row items-center justify-between">
+        <HeaderHtml title="Seasons" />
+        <button
+          hx-get="season/new"
+          hx-target="#mainContainer"
+          hx-swap="afterend"
+          class="mr-5 rounded-lg bg-teal-700 p-2 hover:bg-teal-700/85"
+          _="on htmx:afterSettle js htmx.process(document.body) end"
+        >
+          New Season
+        </button>
+      </div>
 
       <div class="flex w-full flex-col gap-3">
         <ExistingSeasons seasons={seasons} />
-        <SeasonForm
-          formId="newSeason"
-          actionButtons={
-            <button
-              hx-post="/admin/season"
-              hx-indicator=".progress-bar"
-              class="ml-auto mt-4 h-10 w-full min-w-[180px] rounded-lg bg-teal-700 p-2 px-4 lg:mt-auto"
-              type="button"
-            >
-              Create new Season
-            </button>
-          }
-          amountOfSeasons={seasons.length}
-        />
       </div>
     </>
   );

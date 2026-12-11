@@ -27,16 +27,19 @@ export const LeaderboardTableHtml = ({
   <>
     <div class="flex flex-col items-center justify-center">
       <div class="w-full overflow-x-auto rounded-lg shadow-md">
-        <table class="w-full text-left text-sm text-gray-400">
+        <table class="w-full table-fixed text-left text-sm text-gray-400">
           <thead class="bg-gray-700 text-xs uppercase text-gray-400">
             <tr>
-              <th scope="col" class="px-1 py-3 pl-2 md:px-3 lg:px-6">
+              <th
+                scope="col"
+                class="w-12 px-1 py-3 pl-2 md:w-16 md:px-3 lg:px-6"
+              >
                 Rank
               </th>
               <th scope="col" class="px-1 py-3 md:px-3 lg:px-6">
                 Name
               </th>
-              <th scope="col" class="px-1 py-3 md:px-3 lg:px-6">
+              <th scope="col" class="w-20 px-1 py-3 md:w-36 md:px-3 lg:px-6">
                 Rating
               </th>
             </tr>

@@ -39,7 +39,7 @@ export const LeaderboardTableHtml = ({
               <th scope="col" class="px-1 py-3 md:px-3 lg:px-6">
                 Name
               </th>
-              <th scope="col" class="w-20 px-1 py-3 md:w-36 md:px-3 lg:px-6">
+              <th scope="col" class="w-28 px-1 py-3 md:w-64 md:px-3 lg:px-6">
                 Rating
               </th>
             </tr>

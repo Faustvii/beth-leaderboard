@@ -20,7 +20,6 @@ import {
   type RatingSystem,
 } from "../lib/ratings/rating";
 import { getCurrentUser } from "../lib/store";
-import { isDefined } from "../lib/utils";
 
 export const matchResult = new Elysia({
   prefix: "/result",
@@ -212,16 +211,7 @@ function RatingDiffTableRow({
           </div>
         </th>
         <td class="px-1 py-4 md:px-3 lg:px-6">
-          <span class="inline-block">{ratingSystem.toString(ratingAfter)}</span>
-          <DiffIcon
-            before={
-              isDefined(ratingBefore)
-                ? ratingSystem.toNumber(ratingBefore)
-                : undefined
-            }
-            after={ratingSystem.toNumber(ratingAfter)}
-            isHigherBetter={true}
-          />
+          {ratingSystem.toVisual(ratingAfter, ratingBefore)}
         </td>
       </tr>
     </>

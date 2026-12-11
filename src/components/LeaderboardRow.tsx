@@ -66,7 +66,7 @@ export const LeaderboardRowHtml = ({
           <LatestResults latestPlayerResults={results} />
         </div>
       </td>
-      <td class="px-1 py-4 md:px-3 lg:px-6">
+      <td class="whitespace-nowrap px-1 py-4 md:px-3 lg:px-6">
         <span>{ratingSystem.toString(rating)}</span>
         <DiffIcon
           before={

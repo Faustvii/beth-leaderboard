@@ -57,8 +57,8 @@ export function kda(): RatingSystem<KdaRating> {
     },
 
     toNumber(rating: KdaRating) {
-      if (rating.wins === 0) return 1;
-      if (rating.losses === 0) return 0;
+      if (rating.wins === 0) return 0;
+      if (rating.losses === 0) return rating.wins;
       return rating.wins / rating.losses;
     },
 

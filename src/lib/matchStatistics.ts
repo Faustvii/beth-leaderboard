@@ -748,28 +748,31 @@ class MatchStatistics {
       perSeat[seat].procentage = rate(perSeat[seat].wins, perSeat[seat].games);
     }
 
-    const teamWins = (team: Team) =>
+    const teamGames = (team: Team) =>
       userId === undefined
-        ? seated.filter((m) => m.result === team).length
+        ? seated
         : seated.filter(
-            (m) =>
-              m.result === team &&
-              MatchStatistics.getPlayersTeam(m, userId) === team,
-          ).length;
+            (m) => MatchStatistics.getPlayersTeam(m, userId) === team,
+          );
 
     const teams = Object.fromEntries(
       (["White", "Black"] as const).map((team) => {
-        const wins = teamWins(team);
+        const games = teamGames(team);
+        const wins = games.filter((m) => m.result === team).length;
         return [
           team,
           {
             label: TEAM_LABELS[team],
+            games: games.length,
             wins,
-            procentage: rate(wins, seated.length),
+            procentage: rate(wins, games.length),
           },
         ];
       }),
-    ) as Record<Team, { label: string; wins: number; procentage: number }>;
+    ) as Record<
+      Team,
+      { label: string; games: number; wins: number; procentage: number }
+    >;
 
     const draws = seated.filter((m) => m.result === "Draw").length;
 

@@ -148,14 +148,16 @@ export const NavbarHtml = async ({ activePage }: Props) => {
                           </li>
                         ))}
                         <li>
-                          <a
-                            href="/api/auth/signout"
-                            class="rounded-md px-3 py-2 text-sm font-medium"
-                            role="menuitem"
-                            tabindex="-1"
-                          >
-                            Sign out
-                          </a>
+                          <form method="post" action="/api/auth/signout">
+                            <button
+                              type="submit"
+                              class="w-full rounded-md px-3 py-2 text-left text-sm font-medium"
+                              role="menuitem"
+                              tabindex="-1"
+                            >
+                              Sign out
+                            </button>
+                          </form>
                         </li>
                       </ul>
                     </div>

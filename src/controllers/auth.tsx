@@ -8,6 +8,7 @@ import { azureAuth } from "../auth";
 import { config } from "../config";
 import { ctx } from "../context";
 import { userTbl as userSchema } from "../db/schema/auth";
+import { isSameOriginRequest } from "../lib/csrf";
 import { syncIfLocal } from "../lib/dbHelpers";
 import { generateTempNickname } from "../lib/nameUtils";
 
@@ -15,22 +16,33 @@ export const authController = new Elysia({
   prefix: "/auth",
 })
   .use(ctx)
-  .get("/signout", async (ctx) => {
-    const { redirect } = ctx;
-    const authRequest = ctx.writeAuth.handleRequest(ctx);
+  .get("/signout", ({ set }) => {
+    set.status = "Method Not Allowed";
+    set.headers.Allow = "POST";
+    return "Method Not Allowed";
+  })
+  .post("/signout", async (ctx) => {
+    const { headers, redirect, set, writeAuth } = ctx;
+
+    if (!isSameOriginRequest(headers, config.env.HOST_URL)) {
+      set.status = "Forbidden";
+      return "Forbidden";
+    }
+
+    const authRequest = writeAuth.handleRequest(ctx);
     const session = await authRequest.validate();
 
     if (!session) {
-      ctx.set.status = "Unauthorized";
+      set.status = "Unauthorized";
       redirect(ctx, "/");
       return;
     }
 
-    await ctx.writeAuth.invalidateSession(session.sessionId);
+    await writeAuth.invalidateSession(session.sessionId);
 
-    const sessionCookie = ctx.writeAuth.createSessionCookie(null);
+    const sessionCookie = writeAuth.createSessionCookie(null);
 
-    ctx.set.headers["Set-Cookie"] = sessionCookie.serialize();
+    set.headers["Set-Cookie"] = sessionCookie.serialize();
     redirect(ctx, "/");
   })
   .get("/signin/local/", async ({ set, query, writeAuth, readDb }) => {

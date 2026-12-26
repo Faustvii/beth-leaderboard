@@ -8,7 +8,17 @@ export const webhookController = new Elysia({ prefix: "/webhook" })
   .use(ctx)
   .post(
     "/",
-    async ({ writeDb, body }) => {
+    async ({ writeDb, body, set, session, userRoles }) => {
+      if (!session) {
+        set.status = 401;
+        return { error: "Unauthorized" };
+      }
+
+      if (!userRoles.includes("admin")) {
+        set.status = 403;
+        return { error: "Forbidden" };
+      }
+
       await writeDb.insert(webhookTbl).values(body);
       return { success: true, message: "Webhook registered successfully" };
     },
